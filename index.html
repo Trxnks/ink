@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BOWLKUT/INK</title>
+    <meta name="description" content="Tattoo mockup engine" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="stage"></canvas>
+
+      <div class="floating-layout">
+        <aside class="floating-box tattoo-box">
+          <div class="section-heading">
+            <h2>CONFIGURE TATTOO</h2>
+          </div>
+
+          <label>
+            INK DENSITY <output id="densityValue">6</output>
+            <input id="densitySlider" type="range" min="1" max="7" step="1" value="6" />
+          </label>
+
+          <label>
+            INK OPACITY <output id="opacityValue">7</output>
+            <input id="opacitySlider" type="range" min="1" max="7" step="1" value="7" />
+          </label>
+
+          <label>
+            EDGE BLEED <output id="bleedValue">6</output>
+            <input id="bleedSlider" type="range" min="1" max="7" step="1" value="6" />
+          </label>
+
+          <label>
+            REDNESS / IRRITATION <output id="reactionValue">7</output>
+            <input id="reactionSlider" type="range" min="1" max="7" step="1" value="7" />
+          </label>
+
+          <label>
+            SWELLING / BUMP <output id="swellingValue">6</output>
+            <input id="swellingSlider" type="range" min="1" max="7" step="1" value="6" />
+          </label>
+
+          <label>
+            INK SEEP <output id="poreRevealValue">7</output>
+            <input id="poreRevealSlider" type="range" min="1" max="7" step="1" value="7" />
+          </label>
+
+          <label>
+            DISTORTION <output id="distortionValue">4</output>
+            <input id="distortionSlider" type="range" min="1" max="7" step="1" value="4" />
+          </label>
+
+          <label>
+            FADE / AGE <output id="fadeValue">3</output>
+            <input id="fadeSlider" type="range" min="1" max="7" step="1" value="3" />
+          </label>
+
+          <div class="button-grid">
+            <button id="duplicateBtn" type="button">DUPLICATE</button>
+            <button id="deleteBtn" type="button">DELETE</button>
+            <button id="flipXBtn" type="button">FLIP X</button>
+            <button id="flipYBtn" type="button">FLIP Y</button>
+          </div>
+        </aside>
+
+        <div class="floating-column">
+          <aside class="floating-box brand-box">
+            <div class="brand">
+              <img src="./logo.png" alt="logo" />
+              <h1>BOWLKUT/INK</h1>
+            </div>
+
+            <label class="upload-card" id="dropZone">
+              <input id="fileInput" type="file" accept="image/png,image/svg+xml" multiple />
+              <strong>UPLOAD TATTOO</strong>
+            </label>
+            <button id="demoBtn" class="wide-button" type="button">LOAD DEMO ARTWORK</button>
+
+            <div class="button-grid" style="grid-template-columns: 1fr 1fr;">
+              <button id="exportTransparentBtn" type="button">EXPORT PNG</button>
+              <button id="exportFullBtn" class="primary" type="button">EXPORT FULL</button>
+            </div>
+          </aside>
+
+          <aside class="floating-box skin-box">
+            <div class="section-heading">
+              <h2>CONFIGURE SKIN</h2>
+            </div>
+
+            <label>
+              SKIN TONE
+              <select id="toneSelect">
+                <option value="fair">FAIR</option>
+                <option value="medium" selected>MEDIUM</option>
+                <option value="brown">BROWN</option>
+                <option value="deep">DEEP</option>
+              </select>
+            </label>
+
+            <label>
+              PORES <output id="poresValue">55</output>
+              <input id="poresSlider" type="range" min="0" max="100" value="55" />
+            </label>
+
+            <label>
+              REDNESS <output id="rednessValue">22</output>
+              <input id="rednessSlider" type="range" min="0" max="100" value="22" />
+            </label>
+
+            <label>
+              OILINESS <output id="oilinessValue">36</output>
+              <input id="oilinessSlider" type="range" min="0" max="100" value="36" />
+            </label>
+
+            <label>
+              TEXTURE <output id="textureValue">48</output>
+              <input id="textureSlider" type="range" min="0" max="100" value="48" />
+            </label>
+
+            <label>
+              AGE TEXTURE <output id="ageValue">24</output>
+              <input id="ageSlider" type="range" min="0" max="100" value="24" />
+            </label>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
